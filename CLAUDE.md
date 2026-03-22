@@ -12,13 +12,14 @@ ai-slides/
 │   ├── src/
 │   │   ├── pages/        ← 所有視覺頁面放這裡
 │   │   │   ├── Home.tsx  ← 導覽首頁（卡片式導覽）
-│   │   │   └── Artist.tsx← CSS 藝術展覽（4 幅 CSS 繪畫）
+│   │   │   └── Artist.tsx← CSS 藝術展覽（4 幅 CSS 繪畫 + 旁側詩文動畫）
 │   │   ├── App.tsx       ← React Router 路由設定
 │   │   ├── main.tsx
 │   │   └── index.css     ← 全域 reset only
-├── reference/            ← 參考用 UI 設計範例（非執行程式碼）
-│   ├── Home.tsx
-│   └── Home.css
+│   ├── Dockerfile        ← 兩階段：node build → nginx serve
+│   ├── nginx.conf        ← SPA fallback + 靜態資源快取設定
+│   ├── docker-compose.yaml
+│   └── .env              ← PORT=18001（容器對外端口）
 └── CLAUDE.md
 ```
 
@@ -43,7 +44,12 @@ ai-slides/
 - 金色主調：`#c8a96e`（深色模式）/ `#8a5e20`（亮色模式）
 - 使用 CSS 變數 `--gold`、`--gold-dim`、`--surface`、`--border`、`--text`、`--muted`
 
+## 部署
+- 使用者自行執行 `docker build -t atelier:latest .`
+- 啟動：`docker compose up -d`
+- 容器內 nginx 監聽 port 80，對外映射至 `.env` 的 `PORT`
+
 ## 注意事項
 - **不要幫使用者執行 `npm run dev`**，由使用者自行啟動開發伺服器
-- 伺服器端口通常為 `http://localhost:5173`（或 5174、5175，視占用情況而定）
+- **不要幫使用者執行 docker build / docker compose**，部署由使用者自行操作
 - 新增頁面時，樣式請保持與博物館/藝術展覽的整體氛圍一致
